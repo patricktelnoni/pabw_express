@@ -1,0 +1,36 @@
+const PostModel = require('../model/post-model');
+
+async function createPost(req, res){
+    await PostModel 
+            .
+}
+
+async function getAllPost(req, res){
+    /* 
+        $hasilQuery = PostModel::all();
+        return response->json($hasilQuery);
+    */
+    await PostModel
+            .getAllPosts()
+            .then((hasilQuery) => {
+                res.status(200).json(hasilQuery);
+            });
+}
+
+async function getPostById(req, res){
+    const {id} = req.params;
+
+    await PostModel
+            .getPostById(id)
+            .then((hasilQuery)=> {
+                res.status(200).json(hasilQuery);
+            });
+}
+
+module.exports = {
+    getAllPost,
+    getPostById
+}
+
+
+
