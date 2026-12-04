@@ -3,7 +3,7 @@ const pool = require('../db');
 const BASE_SELECT = 'SELECT * FROM produks';
 
 async function getAllProduks() {
-  const [rows] = await pool.query(`${BASE_SELECT} ORDER BY id`);
+  const [rows] = await pool.query(`${BASE_SELECT} ORDER BY id DESC`);
   return rows;
 }
 

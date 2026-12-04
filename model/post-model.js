@@ -17,6 +17,7 @@ async function getPostById(id){
 }
 
 module.exports = {
+    createPost,
     getAllPosts,
     getPostById
 }

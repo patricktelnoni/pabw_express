@@ -1,8 +1,10 @@
 const PostModel = require('../model/post-model');
 
 async function createPost(req, res){
-    await PostModel 
-            .
+    await PostModel.createPost(req.body)
+        .then((hasilQuery) => {
+            res.status(200).json(hasilQuery);
+        });
 }
 
 async function getAllPost(req, res){
@@ -28,6 +30,7 @@ async function getPostById(req, res){
 }
 
 module.exports = {
+    createPost,
     getAllPost,
     getPostById
 }
