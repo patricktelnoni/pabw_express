@@ -44,7 +44,8 @@ async function deletePost(req, res){
 module.exports = {
     createPost,
     getAllPost,
-    getPostById
+    getPostById,
+    deletePost
 }
 
 
