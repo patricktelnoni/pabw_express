@@ -39,6 +39,16 @@ async function deletePost(req, res){
             });
 }
 
+async function updatePost(req, res){
+    const {id} = req.params;
+
+    await PostModel
+            .updatePost(id, req.body)
+            .then((hasilQuery)=> {
+                res.status(200).json(hasilQuery);
+            });
+}   
+
 
 
 module.exports = {
