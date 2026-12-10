@@ -1,4 +1,6 @@
-export const login = async (req, res) => {
+const jwt = require('jsonwebtoken');
+
+const login = async (req, res) => {
     const user = await verifyCredentials(req.body);
     if (!user) {
         return res.status(401).json({ message: 'Invalid credentials' });
@@ -16,3 +18,5 @@ export const login = async (req, res) => {
 
     res.json({ access });
 }
+
+module.exports = { login };

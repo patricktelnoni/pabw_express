@@ -1,6 +1,6 @@
-import {hashKey, safeEqual} from '../utils/crypto.js'; 
+const { hashApiKey: hashKey } = require('../util/api-key');
 
-export const requireApiKey = async (req, res, next) => {
+const requireApiKey = async (req, res, next) => {
     const apiKey = req.headers['x-api-key'];
     if(!apiKey){
         return res.status(401).json({ message: 'API key is missing' });
@@ -20,3 +20,5 @@ export const requireApiKey = async (req, res, next) => {
 
     next();
 }
+
+module.exports = { requireApiKey };
