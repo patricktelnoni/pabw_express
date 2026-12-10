@@ -29,6 +29,18 @@ async function getPostById(req, res){
             });
 }
 
+async function deletePost(req, res){
+    const {id} = req.params;
+
+    await PostModel
+            .deletePost(id)
+            .then((hasilQuery)=> {
+                res.status(200).json(hasilQuery);
+            });
+}
+
+
+
 module.exports = {
     createPost,
     getAllPost,
