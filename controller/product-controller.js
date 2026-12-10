@@ -17,7 +17,20 @@ async function createProduk(req, res, next){
 }
 
 
+async function deleteProduk(req, res) {
+  const { id } = req.params;
 
+  if (id === null) {
+    return res.status(400).json({ message: 'ID produk tidak boleh kosong' });
+  }
+
+  const deletedProduk = await Produk.deleteProduk(id);
+  if (!deletedProduk) {
+    return res.status(404).json({ message: 'Produk tidak ditemukan' });
+  } else {
+    return res.status(200).json({ message: 'Produk berhasil dihapus' });
+  }
+}
 async function getAllProduks(req, res) {
   const {hargaMin, hargaMax, page} = req.query;
 
@@ -49,5 +62,6 @@ async function getProdukById(req, res) {
 module.exports = {
   createProduk,
   getAllProduks,
-  getProdukById
+  getProdukById,
+  deleteProduk
 };
