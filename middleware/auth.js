@@ -1,4 +1,6 @@
-export const auth = (req, res, next) => {
+const jwt = require('jsonwebtoken');
+
+const auth = (req, res, next) => {
     const authHeader = req.headers['authorization'];
     if (!authHeader) {
         return res.status(401).json({ message: 'Authorization header is missing' });
@@ -16,4 +18,6 @@ export const auth = (req, res, next) => {
     } catch (error) {
         return res.status(403).json({ message: 'Invalid or expired token' });
     }
-}
+};
+
+module.exports = { auth };
