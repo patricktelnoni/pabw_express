@@ -56,3 +56,4 @@ jobs:
             npm ci --omit=dev
             pm2 startOrReload ecosystem.config.js --update-env
             pm2 save
+          
