@@ -7,6 +7,14 @@ async function createComment(req, res){
         });
 }
 
+async function getAllComments(req, res){
+    await CommentModel.getAllComments()
+        .then((hasilQuery) => {
+            res.status(200).json(hasilQuery);
+        });
+}
+
 module.exports = {
-    createComment
+    createComment,
+    getAllComments
 }

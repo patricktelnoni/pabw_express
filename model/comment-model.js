@@ -5,6 +5,11 @@ async function createComment(data){
     return pool.query("INSERT INTO comments(post_id, comment) VALUE(?,?)", [post_id, comment]);
 }
 
+async function getAllComments(){
+    return pool.query("SELECT * FROM comments");
+}
+
 exports = {
-    createComment
+    createComment,
+    getAllComments
 }
