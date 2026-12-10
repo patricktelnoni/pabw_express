@@ -55,7 +55,8 @@ module.exports = {
     createPost,
     getAllPost,
     getPostById,
-    deletePost
+    deletePost, 
+    updatePost
 }
 
 
