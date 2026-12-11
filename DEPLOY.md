@@ -55,23 +55,23 @@ Di panel registrar domain, buat record berikut (arahkan ke IP VPS):
 | A    | `@`   | IP_VPS |
 | A    | `www` | IP_VPS |
 
-Cek dengan `dig +short backtest-platform.cloud` sampai muncul IP VPS (bisa butuh beberapa menit).
+Cek dengan `dig +short backtest-ending.cloud` sampai muncul IP VPS (bisa butuh beberapa menit).
 
 ### Nginx (reverse proxy di subpath /express) + HTTPS
 ```bash
-sudo cp deploy/nginx.conf /etc/nginx/sites-available/backtest-platform.cloud
-sudo ln -s /etc/nginx/sites-available/backtest-platform.cloud /etc/nginx/sites-enabled/
+sudo cp deploy/nginx.conf /etc/nginx/sites-available/backtest-ending.cloud
+sudo ln -s /etc/nginx/sites-available/backtest-ending.cloud /etc/nginx/sites-enabled/
 sudo rm -f /etc/nginx/sites-enabled/default
 sudo nginx -t && sudo systemctl reload nginx
 
 # SSL gratis dari Let's Encrypt (otomatis menambah blok HTTPS + redirect HTTP->HTTPS)
 sudo apt install -y certbot python3-certbot-nginx
-sudo certbot --nginx -d backtest-platform.cloud -d www.backtest-platform.cloud
+sudo certbot --nginx -d backtest-ending.cloud -d www.backtest-ending.cloud
 ```
 
 Tes:
 ```bash
-curl -i https://backtest-platform.cloud/express/posts
+curl -i https://backtest-ending.cloud/express/posts
 ```
 
 Catatan subpath: Nginx membuang prefix `/express`, jadi di Express route tetap
